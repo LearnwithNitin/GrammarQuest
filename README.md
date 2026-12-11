@@ -28,7 +28,7 @@ Every question and lesson part shows a code such as `L1-U1-T1-Q05` (Level 1, Uni
 
 ## Privacy
 
-No sign-up. No ads. No data collected. Progress is saved only on the student's own device.
+No sign-up. No ads. No personal data collected; visits are counted anonymously (GoatCounter, no cookies). Progress is saved only on the student's own device.
 
 ## Files
 

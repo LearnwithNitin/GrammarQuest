@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>/* GoatCounter event helper */function gcEvent(p,t){try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:p,title:t||p,event:true})}catch(e){}}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GrammarQuest Level 1 · LearnwithNitin</title>
 <meta name="claude:search" content="GrammarQuest is a self-learning English grammar course for Grades 6-8 students. Learners pick a unit, read a real-life example and a simple rule, write their own sentences, and take quick quizzes with instant feedback, hints, audio and Hindi help. Navy and gold pages with stars, streaks, badges and a printable certificate, like an interactive grammar workbook.">
@@ -172,7 +173,7 @@ footer.ft{background:var(--navy);border-top:4px solid var(--gold);color:#fff;mar
  <div style="flex:1;min-width:220px">
   <b style="font-family:'Baloo 2';font-size:1.2rem">GrammarQuest · Powered by LearnwithNitin</b><br>
   <span class="motto">Learn • Create • Grow</span><br>
-  <small>No sign-up. No ads. No data collected. Progress is saved only on this device.</small><br>
+  <small>No sign-up. No ads. No personal data collected; visits are counted anonymously. Progress is saved only on this device.</small><br>
   <small><a href="../">All GrammarQuest levels</a> · © <span id="yr"></span> LearnwithNitin</small>
  </div>
  <div class="row" style="gap:14px">
@@ -1534,7 +1535,7 @@ function topicView(id,step){
       var sc=r.score;p.last=sc;if(sc>p.best)p.best=sc;
       if(sc>=8){if(!p.passed){p.passed=true;award("first")}}
       if(sc>=10)award("perfect");
-      p.steps.check=1;save();location.hash="#t-"+id+"-check"}});
+      p.steps.check=1;save();if(window.gcEvent)gcEvent("grammarquest-l1-topic-completed","GrammarQuest L1 topic quiz completed");location.hash="#t-"+id+"-check"}});
   }else if(step==="check"){
     if(p.last==null){b.innerHTML="<p>Take the quiz first. Your score shows here.</p><button class='btn gold' onclick=\"location.hash='#t-"+id+"-apply'\">Go to the quiz</button>";return}
     var sc=p.last,i=ORDER.indexOf(t),nx=ORDER[i+1];
@@ -1697,7 +1698,7 @@ function levelTest(){
   var qs=[];UNITS.forEach(function(u){var p=[];u.topics.forEach(function(t){p=p.concat(qids(t))});qs=qs.concat(pick(p,5))});
   app.innerHTML=back("#home","Home")+"<section class='card'><h2>Level 1 test</h2><p class='mute'>30 questions from all 6 units. One try each. 24 out of 30 passes Level 1 and gives you a certificate.</p><div id='qz'></div></section>";
   runQuiz($("#qz"),{qs:shuffle(qs),tries:1,showTopic:true,onDone:function(r){
-    if(r.score>(S.level.best||0))S.level.best=r.score;var pass=r.score>=24;if(pass){S.level.passed=true;S.level.date=today();award("level1")}save();
+    if(r.score>(S.level.best||0))S.level.best=r.score;var pass=r.score>=24;if(pass){S.level.passed=true;S.level.date=today();award("level1");if(window.gcEvent)gcEvent("grammarquest-l1-level-passed","GrammarQuest Level 1 test passed")}save();
     $("#qz").innerHTML="<div style='text-align:center'><div class='big'>"+r.score+" / 30</div><p class='rule'>"+(pass?"You passed Level 1! 🎓":"You need 24 out of 30. Practise your mistakes, then try again.")+"</p><div class='row' style='justify-content:center'>"+(pass?"<button class='btn gold' onclick='GP.cert()'>Get my certificate</button>":"<button class='btn gold' onclick=\"location.hash='#mistakes'\">Practise my mistakes</button>")+"<button class='btn q' onclick=\"location.hash='#home'\">Home</button></div></div>"}});
 }
 function placement(){
@@ -1773,5 +1774,7 @@ markDay();save();route();
 })();
 
 </script>
+<script data-goatcounter="https://learnwithnitin.goatcounter.com/count"
+        async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
